@@ -1,0 +1,17 @@
+[project]
+name = "saving-dashboard-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168.0",
+    "firebase-admin>=7.8.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]

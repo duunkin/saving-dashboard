@@ -1,0 +1,26 @@
+# Biến môi trường & Khóa bí mật Firebase
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+serviceAccountKey.json
+backend/secrets/
+
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Frontend (React + Vite) & Firebase CLI
+node_modules/
+frontend/dist/
+.firebase/
+firebase-debug.log
+
+# IDE & Hệ điều hành (PyCharm, VS Code, Windows)
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
