@@ -3,6 +3,10 @@ from uuid import uuid4
 
 from app.core.exceptions import NotFoundException
 from app.domain.entities.transaction import BudgetGroup, Transaction, TransactionType
+from app.domain.interfaces.monthly_summary_repo import (
+    IMonthlySummaryRepository,
+    MonthlySummary,
+)
 from app.domain.interfaces.saving_goal_repo import ISavingGoalRepository
 from app.domain.interfaces.transaction_repo import (
     ITransactionRepository,
@@ -12,12 +16,25 @@ from app.domain.interfaces.transaction_repo import (
 
 class TransactionService:
     def __init__(
-        self,
-        transaction_repo: ITransactionRepository,
-        goal_repo: ISavingGoalRepository,
+            self,
+            transaction_repo: ITransactionRepository,
+            goal_repo: ISavingGoalRepository,
+            summary_repo: IMonthlySummaryRepository | None = None,
     ) -> None:
         self._tx_repo = transaction_repo
         self._goal_repo = goal_repo
+        self._summary_repo = summary_repo
+
+    # Helper đồng bộ tổng hợp tháng:
+    def _sync_summary(self, user_id: str, tx: Transaction, sign: int) -> None:
+        if self._summary_repo is None:
+            return
+        month_key = tx.occurred_at.strftime("%Y-%m")
+        summary = self._summary_repo.get_by_month(user_id=user_id, month=month_key) or MonthlySummary(
+            month=month_key
+        )
+        summary.apply_transaction(tx, sign=sign)
+        self._summary_repo.upsert(user_id=user_id, summary=summary)
 
     def create_transaction(
         self,
